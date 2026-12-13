@@ -1,0 +1,230 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{An outer-window estimate for restricted difference bases}
+\author{Ronak Patel (Avon Labs)}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every restricted difference basis for \([1,n]\) has squared cardinality greater than \(2.43471n\). At a maximizing parabolic window, the unused portion of a Fourier majorant controls the outer integral. Six trigonometric majorants and a polynomial inequality in two variables suffice to certify the bound.
+\end{abstract}
+\section{Result}
+For a positive integer \(n\), a difference basis is a finite \(A\subset\mathbb Z\) with \([1,n]\cap\mathbb Z\subset A-A\). Write \(k(n)\) for its minimum cardinality and \(k_{\rm rest}(n)\) for the minimum under \(A\subset[0,n]\). In the latter case the differences are exactly the integers in \([-n,n]\).
+
+\textbf{Theorem 1.} Every restricted difference basis satisfies
+\[
+                 100000 |A|^2>243471 n.
+\]
+In particular \(c_{\rm rest}=\lim k_{\rm rest}(n)^2/n\ge2.43471\). The proof gives the same bound on the liminf independently of limit existence. It also rules out a positive measure of mass \(\sqrt{2.43471}\) supported on any interval of length \(1.00025\) whose autocorrelation dominates Lebesgue measure on \([-1,1]\). Existence of the restricted limit follows from \href{https://old.renyi.hu/~p_erdos/1948-09.pdf}{Erdős and Gál (1948)}.
+
+The comparison is with \href{https://aliuyar.dev/math/difference-bases-autocorrelation-constant/}{Uyar (2026), Theorem 1.1, restricted case}, which gives 2.43470. We use Uyar's parabolic maximum and support-dependent Fourier majorants. The refinement here bounds the contribution of the excess measure to the outer integral by the \textbf{unused} local Fourier bound at the maximum. A common quadratic majorant estimate at every center gives a second bound on the inner integral. This reduces the calculation to six kernels and a bivariate polynomial. The increment is \(10^{-5}\) in the squared ratio. There is no corresponding improvement here for unrestricted \(c=\lim k(n)^2/n\).
+
+\section{Fourier preliminaries and reduction}
+Write \(C=2.43471,\ M=\sqrt C,\ \theta=4.4934,\ d(t)=1-\cos(\theta t)\), and \({\rm sinc}(t)=\sin(t)/t\) with value 1 at zero. The following checked bounds will be used:
+\[
+\begin{gathered}1.56035<M<1.56036,\quad -2\,{\rm sinc}(\theta)>.43446725,\\
+\cos\theta<-.2,\quad d(.04)>.016,\quad d(.075)>.055.\end{gathered}
+\]
+
+For arbitrary diameter, counting the two ordered representations required for each pair of signs gives
+\[
+ |A|^2-\left|\sum_{a\in A}e^{ita/n}\right|^2
+ \ge 2\sum_{j=1}^n(1-\cos(tj/n)).
+\]
+Dividing by \(n\) gives Leech’s (1956) limit bound \(2-2\inf{\rm sinc}=2.43446725\ldots\). The minimizer is the first positive nonzero solution \(\alpha\) of \(\tan\alpha=\alpha\), in \((\pi,3\pi/2)\), by differentiation and the bound \(1/t\) on later lobes. The choice \(3\pi/2\) gives the Rédei–Rényi (1949) value \(2+4/(3\pi)\). Bochner's theorem represents the real part of a normalized continuous positive definite function by an average of cosines. The corresponding linear objective averages the same single-frequency bounds. Even on restricted support, the relaxed autocorrelation
+\[
+ {\bf1}_{[-1,1]}\,dt-2\,{\rm sinc}(\alpha)\delta_0
+\]
+has nonnegative Fourier transform and meets the floor at Leech's cost. Support alone in that relaxation cannot improve it.
+
+\subsection*{Reduction to a measure on a short interval}
+For \(4\le n<4000\), apply the composite trapezoid rule to \(1-\cos(\theta x)\) on \([0,1]\). The interpolation error after integration is at most \(\theta^2/(12n^2)\). Restoring the right endpoint half-weight proves
+\[
+ |A|^2/n>2.43446725+1.2/n-\theta^2/(6n^2)>C.
+\]
+The last comparison is checked for every such \(n\). Pair counting gives cardinalities at least \(2,3,3\) for \(n=1,2,3\).
+
+For \(n\ge4000\), assume \(|A|^2/n\le C\). Put density \(\sqrt n\) on each interval \([a/n,(a+1)/n)\). Every ordered pair contributes a triangle of height 1 and half-width \(1/n\) to the autocorrelation, centered at its scaled difference. Required centers include every mesh point from \(-1\) to 1, so adjacent triangles give the floor 1 there. The mass is \(|A|/\sqrt n\). Multiply the density by a factor at least 1 to obtain mass \(M\). The resulting measure \(\mu\) is supported on \([0,L]\), \(L=1.00025\).
+
+We now allow any positive measure with this mass, support and floor. Let \(\widetilde\mu(E)=\mu(-E)\),
+\[
+ G=\mu*\widetilde\mu={\bf1}_{[-1,1]}\,dt+H,\qquad H\ge0,\qquad H(\mathbb R)=.43471.
+\]
+Use \(\widehat\mu(t)=\int e^{itx}\,d\mu(x)\). Put \(y=|\widehat\mu(\theta)|\). Then
+\[
+\begin{gathered} |\widehat\mu(t)|^2\le .43471+2\,{\rm sinc}(t),\\
+ \int d(z)\,dH(z)=.43471+2\,{\rm sinc}(\theta)-y^2
+ \le D=.00024275-y^2.\end{gathered}
+\]
+In particular \(0\le y<.016\). On \([0,L]\), \(d\) increases to \(\pi/\theta\) and then decreases to a value above 1. Thus beyond either .04 or .075 it remains above the respective checked bound. On \([0,.04]\), \(d(z)/z^2\) is decreasing by the half-angle identity and monotonicity of sinc.
+
+\section{A uniform kernel estimate}
+\textbf{Lemma 1.} Set \(K=36,\ U=.62656+.342y\), so \(U<.633\). For \textbf{every} \(b\in[0,L]\) we have
+\[
+                \int (1-K(x-b)^2)_+\,d\mu(x)\le U.                 \tag{1}
+\]
+Here and below \(v_+=\max(v,0)\). To verify (1), reflect the measure about \(L/2\) if necessary so \(b\le L/2\). This preserves the Fourier moduli. The six rows of the kernels array in the certificate have format
+\[
+ [l,h,B,[(t_j,v_j,w_j)]_j].
+\]
+The intervals \([l,h]/1000\) cover \([0,.501]\). For the row containing \(b\), define
+\[
+ P(s)=10^{-9}\left[B+\sum_j w_j\cos(\xi_j s+10^{-9}v_j)\right],
+ \qquad \xi_j=t_j/10000.
+\]
+The exact tests in Section 6 prove for \(s\in[-h/1000,L-l/1000]\)
+\[
+ P(s)\ge(1-36s^2)_+,\qquad
+ 10^{-9}\left[BM+\sum_j w_j R_j\right]\le U,
+\]
+where \(R_j=y\) at \(\theta\) and \(R_j=\sqrt{.43471+2\,{\rm sinc}(\xi_j)}\) otherwise. All \(w_j\) are positive. Integrating proves (1), including when the constant coefficient is negative.
+
+\section{Concentration at a maximizing window}
+Let \(r=.04,\ S=.06,\ f_t(z)=(1-z^2/t^2)_+\), \(P_t=f_t*\mu\), and \(I=\int P_r\,d\mu\). Then
+\[
+ .43471+4r/3=I+\int(1-f_r)\,dH.                                  \tag{2}
+\]
+Indeed \(\int f_r\,dG=I\) and the Lebesgue contribution is \(4r/3\). We have \(1-f_r(z)\le d(z)/.016\) throughout the difference support. A maximum \(p=\max P_r\) exists by continuity, at a point of \([0,L]\) since projection onto this interval can only increase the window. Equation (2) gives
+\[
+ p\ge(.43471+4r/3-D/.016)/M>.30,\qquad p\le U
+\]
+by (1). Translate that point to zero and translate the support interval accordingly. Equation (1) still applies at every point of the translated interval.
+
+Let \(\sigma=\mu|_{[-r,r]}\) have mass \(a\) and normalized second moment \(v\). Its barycenter is zero. Indeed testing \(P_r(h)\le p\) with the untruncated quadratic on this fixed submeasure gives \(2h\int x\,d\sigma(x)\le a h^2\) for all real \(h\). Set \(x_0=v/r^2,\ q=U-p\). Then
+\[
+ p=a(1-x_0),\qquad a(1-Kv)\le U,\qquad
+ 0\le x_0\le\frac{q}{U-Kr^2p}<\frac{q}{.59}\quad(q>0).
+\]
+For \(q=0\) we have \(x_0=0\). Thus \(0\le q<1/3\) and \(\rho=\sqrt{r^2+v}<.051\). In particular (1) at zero leaves the following bound outside the seed:
+\[
+       \int_{|x|>r}(1-Kx^2)_+\,d\mu(x)\le U-a(1-Kv)\le q.         \tag{3}
+\]
+
+\subsection*{The inner integral}
+Let \(B_S=[-S,S]\), \(m=\mu(B_S)>0\), and \(J=\int_{B_S}P_r\,d\mu\). Clearly \(J\le pm\). On \(|z|\le2S\),
+\[
+ (1-Kz^2)_+-f_r(z)\ge g z^2,\qquad g=1/(4S^2)-K>0.
+\]
+Elsewhere the difference is nonnegative. Apply (1) at each point of \(B_S\) charged by \(\mu\), then integrate. Writing \(V\) for the normalized variance of the restriction to \(B_S\), we get \(J\le Um-2gm^2 V\). Apply (1) again at the barycenter of this restriction, which lies in the support interval. It gives \(m(1-KV)\le U\). Consequently for \(m\ge U\)
+\[
+ J\le Um-1.85m(m-U),\qquad 2g/K>1.85.                            \tag{4}
+\]
+
+The estimate uses the identity for the mean squared distance of two independent samples from the normalized restriction. That distance has second moment \(2V\).
+
+\subsection*{The outer integral}
+Averaging the untruncated quadratic over the centered seed and then taking the positive part gives
+\[
+ f_\rho*\widetilde\sigma\ge e f_r,\qquad
+ e=ar^2/\rho^2=a/(1+x_0)\ge p.
+\]
+Convolution by \(\mu\) yields \(eP_r\le f_\rho*G\). Hence
+\[
+\begin{gathered} I-J\le h(M-m)+e^{-1}\int W(z)\,dH(z),\\
+ W(z)=\int_{|x|>S} f_\rho(x-z)\,d\mu(x),\end{gathered}
+\]
+where
+\[
+ 4\rho/(3e)=\frac{4r}{3p}(1-x_0)(1+x_0)^{3/2}
+ \le h=\frac{4r}{3p}(1+.86q).
+\]
+This uses \((1-x_0^2)\sqrt{1+x_0}\le1+x_0/2\). We have \(h<p\) since \(p>.30,\ q<1/3\).
+
+\textbf{Lemma 2 (outer estimate).} The key point is to charge both excess terms in (2) together. We claim
+\[
+        1-f_r(z)+W(z)/e\ \le\ \frac{d(z)}{.016}(1+3q/p)           \tag{5}
+\]
+on the support of \(H\). For \(|z|\le r\), any contributing \(x\) has \(S<|x|\le.091\). Its total available mass is at most \(q/(1-K\cdot.091^2)\) by (3). Also \(f_\rho(x-z)\le z^2/(S^2-\rho^2)\), since for \(u=|z|\le S\) the inequality reduces to \((Su-(S^2-\rho^2))^2\ge0\) where the window is positive. As
+\[
+ r^2/(S^2-.051^2)<3(1-K\cdot.091^2),
+\]
+we have \(W(z)\le3q z^2/r^2\), proving (5) in this range. For \(r<|z|\le.075\), (3) gives \(W(z)\le q/(1-K\cdot.126^2)\le 3q\). Finally for \(|z|>.075\), \(W(z)\le U\) by (1) since \(\rho^2<1/K\), projecting the center onto the support interval if needed. Now \(.016(1+.633/.30)<.055\le d(z)\). This proves (5) everywhere required.
+
+\section{Closing the estimate}
+Put \(Z=U+q/1.85\). For \(m\le Z\), \(J+h(M-m)\le pZ+h(M-Z)\) since \(h<p\). For \(m\ge Z\), the right side of (4) plus \(h(M-m)\) decreases with \(m\), and at \(Z\) equals the same expression. Therefore (2) and (5) imply
+\[
+ .43471+4/75\le pZ+h(1.56036-Z)+D(1+3q/p)/.016.                  \tag{6}
+\]
+For \(0\le y\le.016,\ 0\le q\le1/3,\ p=.62656+.342y-q\), the following polynomial is strictly positive:
+\[
+\begin{aligned}& (.43471+4/75)p-p^2Z-\frac4{75}(1+.86q)(1.56036-Z)\\
+&\qquad                 -(.00024275-y^2)(p+3q)/.016.\end{aligned}
+\]
+The primary replay proves this by subdivision as detailed below. The independent replay checks the stronger inequality with the deficit replaced by its positive part. Since \(p>0\), this contradicts (6) and proves the theorem.
+
+\section{Exact computational details}
+Decimal constants in inequalities are exact rationals. Both replays read the same integer certificate (witness.json) and use only Python's standard library. Neither depends on the floating-point kernel search.
+
+\begin{table}[htbp]\centering
+\caption{Fourier majorants in the certificate}
+\begin{tabular}{lrrrr}\toprule
+Row & \(l\) & \(h\) & \(B\) & Frequencies\\\midrule
+1 & 0 & 70 & \(167460773\) & 15\\
+2 & 70 & 120 & \(-73770925\) & 11\\
+3 & 120 & 180 & \(-368183053\) & 10\\
+4 & 180 & 280 & \(145328212\) & 13\\
+5 & 280 & 400 & \(159074864\) & 13\\
+6 & 400 & 501 & \(137745921\) & 10\\
+\bottomrule\end{tabular}\end{table}
+\textbf{Primary grid.} Taylor polynomials through degree 239 have error below \(10^{-30}\) for the arguments used, by the order-240 remainder. After flooring to units of \(10^{-30}\), each component error is at most two units. Successive grid values use complex rotations, with each component floored. If the complex error is \(E\), the next error is at most \((1+3\cdot10^{-30})E+5\cdot10^{-30}\). Fewer than 6100 steps and total weight below 40 in real units make the error negligible compared to \(10^{-12}\). Grid spacing is \(1/4000\). Both \(P\) and \(P-1+36s^2\) have absolute second derivative at most 192 by the checked weight sum, so interpolation costs at most \(192/(8\cdot4000^2)\), below the checked \(2\cdot10^{-6}\) margin.
+
+\textbf{Independent grid.} Each grid cosine is evaluated directly at angle divided by 64, by fixed-point Taylor recurrence through degree 32 and six double-angle operations. For absolute reduced angle at most 1, rounding the terms in units of \(10^{-24}\) costs fewer than 500 units including the Taylor remainder. Each doubling increases this bound by a factor at most 5 including rounding, giving error below \(10^{-15}\). Grid spacing is at most \(1/2000\), with a final half-step. The margin \(6.1\cdot10^{-6}\) exceeds \(193/(8\cdot2000^2)\) plus evaluation error. The sinc upper bound uses its alternating series through power 260 with decreasing remaining terms.
+
+\textbf{Fourier costs.} Both bound square roots upwards by integer square roots with one extra unit, use the appropriate endpoint for the signed constant times \(M\), and test both endpoints of the affine Fourier bound in \(y\).
+
+\textbf{Scalar bounds.} The primary scalar calculation uses an \(8\times16\) partition. On each axis of each cell the cubic with values \(a,b,c,d\) at equally spaced nodes has Bernstein coefficients \[\left(a,\frac{-5a+18b-9c+2d}{6},\frac{2a-9b+18c-5d}{6},d\right).\] Applying twice gives positive tensor coefficients, sufficient because the basis is nonnegative and sums to one. The independent replay bisects the longer axis and bounds (6) directly by rational intervals, using that the expression increases with \(Z\) when \(p>h\). It closes 351 rectangles.
+
+\section{The unrestricted comparison}
+\subsection*{The strict improvement of Bernshteyn and Tait}
+Here is a reconstruction of the rigidity argument in \href{https://arxiv.org/pdf/1901.09411}{Bernshteyn and Tait (2019), Theorem 1.3}. Their theorem gives an unspecified positive increment. In particular their numerical discussion does not prove \(2.434523\).
+
+Write \(h_0=-{\rm sinc}(\alpha)=-\cos\alpha\). If a sequence attained the Leech bound asymptotically, push the uniform probabilities on the marks to angles \(\alpha a/n\) modulo \(2\pi\), and take a weakly convergent subsequence on the circle. In the ordered difference distribution reserve one pair per nonzero signed required difference. The reserved part converges by Riemann sums to the pushforward of uniform probability on \([-\alpha,\alpha]\) times \(1/(1+h_0)\). The remaining positive measure converges to mass \(h_0/(1+h_0)\), all at zero, because its integral of \(1-\cos t\) tends to zero by equality in Leech's inequality. The limiting mark probability \(\nu\) has first Fourier coefficient zero and
+\[
+ |\widehat\nu(j)|^2=(h_0+{\rm sinc}(j\alpha))/(1+h_0).
+\]
+Its difference distribution has precisely one atom. Two distinct atoms of \(\nu\) would give a nonzero difference atom, and mass at zero is the sum of squared atom masses by Fubini. After rotation \(\nu=\beta\delta_0+(1-\beta)\eta\) with \(\beta=\sqrt{h_0/(1+h_0)}\) and \(\eta\) a probability.
+
+The bracket \(4.4934<\alpha<4.4935\) follows by testing the signs of \(\sin t-t\cos t\). Hence \(.21722<h_0=1/\sqrt{1+\alpha^2}<.21724\) and \(.4224<\beta<.4225\). For \(X=\cos t\) under \(\eta\), \(m_1=EX=-\beta/(1-\beta)<-.731\). Taking real parts bounded above by moduli at modes 2 and 3 gives \(E\cos(2t)<.08,\ E\cos(3t)<.1\), using \({\rm sinc}(2\alpha)=h_0^2\) and \({\rm sinc}(3\alpha)=h_0(1-4h_0^2)/3\). Thus \(m_2=EX^2<.54\). Since \(\beta<.4225<1/2\), we have \(0<1+m_1=(1-2\beta)/(1-\beta)<.269\), so \(1/(1+m_1)>1/.269\). Also \(m_1+m_2<-.731+.54=-.191<0\), hence \((m_1+m_2)^2>.191^2\). Weighted Cauchy–Schwarz with weight \(1+X\) gives
+\[
+\begin{gathered} E\cos(3t)\ge4\left(\frac{(m_1+m_2)^2}{1+m_1}-m_2\right)-3m_1\\
+ >4(.191^2/.269-.54)+3(.731)>.5,\end{gathered}
+\]
+a contradiction. This uses the factorization as the autocorrelation of a positive measure. The support-dependent inequality (1) is the point where our quantitative argument needs the restricted hypothesis.
+
+\subsection*{An all-span lifting lemma}
+\textbf{Lemma 3.} If \(A\) covers through \(n\), then \(c\le |A|^2/n\). We include the proof to separate a finite score from an asymptotic assertion. For prime \(p\), put \(m=p^2+p+1\). There is a set \(T\subset[0,m-1]\) of \(p+1\) integers whose differences cover the cyclic group of order \(m\). Indeed the multiplicative group of the field of \(p^3\) elements modulo the nonzero scalars is cyclic of order \(m\), by the standard finite field theorem. The projective points of any two-dimensional subspace give \(p+1\) elements. Every multiplicative translate of the subspace intersects it in dimension at least one. A nonzero intersection vector represents the required quotient, which becomes a difference in exponent coordinates.
+
+The set \(mA+T\) covers through \(mn\). For \(0\le j\le mn\), select a difference of \(T\) congruent to \(j\) modulo \(m\). Subtract it from \(j\) and divide by \(m\). The quotient is the floor or ceiling of \(j/m\), hence belongs to \([0,n]\). For any target \(N\) tending to infinity take the first prime \(p\ge\sqrt{N/n}\). The prime number theorem gives \(p/\sqrt{N/n}\to1\), so
+\[
+ \limsup_{N\to\infty} k(N)^2/N\le \lim_{N\to\infty}|A|^2(p+1)^2/N=|A|^2/n.
+\]
+Taking the infimum over all finite bases proves existence of \(c\) and equality to that infimum. The construction can overshoot the target span and gives no such restricted bound.
+
+\subsection*{Exact witnesses and provenance}
+For each row below let \(T\) be the corresponding sorted array in the certificate, and take \(A=m\{0,1,4,6\}+T\). Both replays verify the modular differences and directly test every required integer difference, including failure at \(n+1\). For a cyclic perfect difference set with \(0=\min T\), the first missing positive difference is \(7m-\max T\). Indeed beyond \(6m\), all residues \(1,\ldots,m-\max T-1\) must be represented by positive differences. The next residue is represented uniquely modulo \(m\) by \(-\max T\), which would require a block difference of 7.
+
+\begin{table}[htbp]\centering
+\caption{Unrestricted upper bounds from cyclic sets}
+\begin{tabular}{lrrrr}\toprule
+Array & \(m\) & \(|T|\) & \(n\) & Bound on \(c\)\\\midrule
+historical 1 & 651 & 26 & 4064 & \(104^2/4064\)\\
+historical 2 & 757 & 28 & 4713 & \(112^2/4713\)\\
+historical 3 & 871 & 30 & 5416 & \(120^2/5416\)\\
+historical 4 & 993 & 32 & 6166 & \(128^2/6166\)\\
+singer & 8011 & 90 & 49109 & \(360^2/49109\)\\
+\bottomrule\end{tabular}\end{table}
+The four-mark base alone gives Rédei–Rényi's \(8/3\). The first four rows reconstruct the joint Leech (1956) and Golay (1972) table in \href{https://arxiv.org/pdf/1702.02631}{Banakh and Gavrylkiv, Theorem 4.1 and Table 3}. Bernshteyn and Tait's introduction separately reports 2.6646\ldots{} and 2.6458\ldots{} for the unrestricted problem. The latter differs from the table's \(128^2/6166\). We have not established the source of the discrepancy or the individual attribution of every historical row from original journal copies. The table gives reproducible upper bounds without relying on those decimals. No historical decimal here is used as a restricted upper bound.
+
+The last row matches \href{https://arxiv.org/pdf/2511.02864}{Georgiev, Gómez-Serrano, Tao and Wagner, Problem 6.7} and the \href{https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/main/experiments/difference_bases/difference_bases.ipynb}{AlphaEvolve notebook}. Our search used multiplicative images and cyclic cuts to maximize the empty gap in Singer sets. It reproduced the 1044 gap at order 89. This is a replication, with no claim of optimality or improved upper bound.
+
+\subsection*{Scope of the literature comparison}
+\href{https://github.com/aliuyar1234/verified-math-bounds/blob/main/162-difference-bases-lower-bound/PAPER.pdf}{Uyar's paper} reports 2.43448275 for unrestricted bases and 2.43470 for restricted rulers. Its restricted analysis supplied the starting point for Sections 3–5. Both that work and the \href{https://airr.science/papers/ARR-2026-3Y19VD63TP8SHBP5/versions/v1/}{December 3 AIRR preprint} challenge the passage from (4.3) to (4.4) in \href{https://www.sciengine.com/doi/pdf/C09935577A044270AB80F1A050CE95D7}{Yang and Liao}, who published the larger claim \(c>2.4421\). A positive residual autocorrelation need not arise by extracting a point mass from its original factor. We have not independently adjudicated that dispute or verified the AIRR combinatorial upper transfer. The comparison to 2.43470 is explicit. A worldwide priority claim would require further review.
+
+\subsection*{Development and review}
+AI tools assisted the mathematical development, implementation and preparation of this manuscript. An independent AI reviewer examined the argument and verifiers in two rounds, including a recheck after corrections. The two programs certify finite inequalities and witnesses. Neither constitutes a formal proof of the analysis. The AI review establishes neither human peer review nor priority.
+
+\end{document}
